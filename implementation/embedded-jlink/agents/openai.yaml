@@ -1,4 +1,4 @@
 interface:
-  display_name: "嵌入式 J-Link"
+  display_name: "embedded-jlink"
   short_description: "通过 J-Link 完成烧录校验、运行观测、GDB 调试、故障取证与恢复。"
   default_prompt: "使用 $embedded-jlink，依据当前项目与目标现场完成烧录或调试，并报告证据和最终状态。"
