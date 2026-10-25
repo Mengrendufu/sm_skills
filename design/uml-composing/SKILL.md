@@ -15,7 +15,7 @@ description: Use when talking or composing UML architecture.
 
 ## Reference
 
-- [references/viewpoints.md](references/viewpoints.md) —— 四视角、归属层级树、实体/虚体识别特征
+- [references/viewpoints.md](references/viewpoints.md) —— 组织边界、能力承载、协调职责与归属层级
 - [references/anti-patterns.md](references/anti-patterns.md) —— 红线清单
 
 ## 文件输出
