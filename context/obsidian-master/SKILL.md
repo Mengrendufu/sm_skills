@@ -40,7 +40,7 @@ The wrapper discovers the vault in this order:
 
 The wrapper never guesses user directories, application configuration paths, or common vault names. Commands that do not require a discovered vault, such as `version` and `help`, still run.
 
-When a target path is absolute and inside the vault, the wrapper rewrites it to a vault-relative path. When the working directory or `OBSIDIAN_VAULT` is a subfolder, relative note paths are prefixed from the real vault root.
+When a target path is absolute and inside the vault, the wrapper rewrites it to a vault-relative path. Absolute targets outside the vault root are rejected before the CLI runs. When the working directory or `OBSIDIAN_VAULT` is a subfolder, relative note paths are prefixed from the real vault root.
 
 Paths must use the syntax understood by the current Bash environment. Set `OBSIDIAN_PATH_CONVERTER` when callers provide foreign path syntax, such as Windows paths from WSL. Foreign paths fail clearly when no converter is configured.
 

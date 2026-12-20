@@ -40,6 +40,7 @@ normalize_path_arg() {
             printf '%s\n' "$converted"
             return 0
         fi
+        printf 'obsidian-local.sh: OBSIDIAN_PATH_CONVERTER failed for path: %s\n' "$value" >&2
         return 1
     fi
     case "$value" in
@@ -84,7 +85,7 @@ arg_candidate_paths() {
             path=*|to=*|folder=*)
                 raw="${arg#*=}"
                 if normalized="$(normalize_path_arg "$raw" 2>/dev/null)" && [[ "$normalized" == /* ]]; then
-                    printf '_\t%s\n' "$normalized"
+                    printf '%s\n' "$normalized"
                 fi
                 ;;
         esac
@@ -93,8 +94,7 @@ arg_candidate_paths() {
 
 try_vault_candidate() {
     local source="$1"
-    local vault_id="$2"
-    local raw_path="$3"
+    local raw_path="$2"
     local normalized
     local root
 
@@ -115,16 +115,10 @@ try_vault_candidate() {
     vault_root="$root"
     vault_source="$source"
     vault_source_path="$normalized"
-
-    if [[ -z "$OBSIDIAN_VAULT_NAME" && -n "$vault_id" && "$vault_id" != "_" ]]; then
-        OBSIDIAN_VAULT_NAME="$vault_id"
-    fi
-
     return 0
 }
 
 discover_vault() {
-    local vault_id
     local path
     local pwd_path
     local explicit_vault
@@ -133,21 +127,21 @@ discover_vault() {
         if ! explicit_vault="$(normalize_path_arg "$OBSIDIAN_VAULT")"; then
             return 2
         fi
-        if try_vault_candidate "env" "" "$explicit_vault"; then
+        if try_vault_candidate "env" "$explicit_vault"; then
             return 0
         fi
         printf 'obsidian-local.sh: OBSIDIAN_VAULT does not identify an Obsidian vault: %s\n' "$OBSIDIAN_VAULT" >&2
         return 2
     fi
 
-    while IFS=$'\t' read -r vault_id path; do
-        if try_vault_candidate "arg" "$vault_id" "$path"; then
+    while IFS= read -r path; do
+        if try_vault_candidate "arg" "$path"; then
             return 0
         fi
     done < <(arg_candidate_paths "${args[@]}")
 
     pwd_path="$(pwd -P)"
-    if try_vault_candidate "cwd" "" "$pwd_path"; then
+    if try_vault_candidate "cwd" "$pwd_path"; then
         return 0
     fi
 
@@ -192,7 +186,7 @@ rewrite_note_target() {
     fi
 
     if [[ "$normalized" == /* ]]; then
-        relativize_to_vault_if_needed "$normalized" "$root"
+        relativize_to_vault_if_needed "$normalized" "$root" || return 1
         return 0
     fi
 

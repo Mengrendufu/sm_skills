@@ -1,0 +1,4 @@
+interface:
+  display_name: "implement-interface"
+  short_description: "把应用代码中的若干函数接口及依赖收敛为语义明确的 UML Interface 及其 attributes/operations。"
+  default_prompt: "使用 $implement-interface，从代码函数接口和实施依赖中收口语义范围，并映射为 UML Interface 及其 attributes/operations。"

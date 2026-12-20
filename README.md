@@ -8,19 +8,18 @@
 
 | Skill | 简述 |
 |---|---|
-| `grill-me` | 逐分支盘问并压力测试方案 |
+| `grill-me` | 按设计树逐轮盘问并压力测试方案 |
 | `zoom-out` | 以顶层包/模块视野拆解系统交互边界 |
-| `uml-composing` | 与用户结对搭建 UML 架构 |
-| `implement-interface` | 约束接口的颗粒度和语义范围 |
 
-## `modeling` — 模型理解与提取
+## `modeling` — 建模与设计体系约束
 
-将已有模型或代码转成可分析、可复用的语义。
+以 `sm_hub` 为承载点的建模与设计体系：约束 UML 架构与接口契约，并规范 HSM 状态机设计。
 
 | Skill | 简述 |
 |---|---|
-| `uml-sync` | 将 StarUML .mdj 同步为 Agent 可读文本 |
-| `qm-model-understand` | 从 QM 生成的 C 理解状态机模型拓扑 |
+| `implement-interface` | 把函数接口与依赖收敛为语义明确的 UML Interface |
+| `uml-composing` | 与用户结对搭建 UML 架构 |
+| `hsm-design` | 按 sm_hub `.qmodel` 规则设计 HSM 状态机并生成代码 |
 
 ## `implementation` — 实现与契约检查
 
@@ -28,8 +27,15 @@
 
 | Skill | 简述 |
 |---|---|
-| `qm-c-hsm-implementor` | 将 QM C HSM 语义实现到其他运行时 |
 | `design-by-contract` | 识别会结构性坍塌的契约违约，并在运行时拦住 |
+
+## `embedded-development` — 嵌入式开发
+
+面向嵌入式目标的烧录、运行观测、调试、故障取证与恢复。
+
+| Skill | 简述 |
+|---|---|
+| `embedded-jlink` | 使用 SEGGER J-Link 完成烧录校验、观测、调试与故障取证 |
 
 ## `visualization` — 图形表达
 

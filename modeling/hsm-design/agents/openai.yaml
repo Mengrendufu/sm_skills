@@ -1,0 +1,4 @@
+interface:
+  display_name: "hsm-design"
+  short_description: "按 sm_hub .qmodel 规则设计 HSM：判定状态边界、编写守卫/动作/历史/分支，校验并生成 C/Rust 代码。"
+  default_prompt: "使用 $hsm-design，依据 sm_hub .qmodel 规则梳理当前流程的状态机边界、实现模型并通过 check/gen 验证。"

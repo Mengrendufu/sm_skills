@@ -1,4 +1,4 @@
 interface:
   display_name: "grill-me"
-  short_description: "逐项追问方案中的假设、边界与决策依赖，每次聚焦一个关键问题。"
-  default_prompt: "使用 $grill-me，逐项盘问当前方案，帮助我澄清假设、边界与取舍。"
+  short_description: "按设计树逐轮盘问方案，一次问清当前可作答的整组问题并给出建议。"
+  default_prompt: "使用 $grill-me，按设计树逐轮盘问当前方案，帮助我压力测试思路、假设与取舍。"

@@ -61,6 +61,41 @@ assert_file_equals \
 [[ ! -e "$TMP_DIR/invalid-args" ]] || fail "CLI ran for invalid OBSIDIAN_VAULT"
 printf 'PASS: invalid explicit vault fails without fallback\n'
 
+if CAPTURE_CWD="$TMP_DIR/outside-cwd" \
+    CAPTURE_ARGS="$TMP_DIR/outside-args" \
+    OBSIDIAN_CLI="$FAKE_CLI" \
+    OBSIDIAN_VAULT="$VAULT" \
+    bash "$WRAPPER" read path="$TMP_DIR/Outside/Note.md" 2>"$TMP_DIR/outside-error"
+then
+    fail "absolute path outside the vault was accepted"
+fi
+
+assert_file_equals \
+    "obsidian-local.sh: absolute note path is outside the vault root: $TMP_DIR/Outside/Note.md" \
+    "$TMP_DIR/outside-error"
+[[ ! -e "$TMP_DIR/outside-args" ]] || fail "CLI ran for path outside the vault"
+printf 'PASS: absolute path outside the vault fails without invoking CLI\n'
+
+CAPTURE_CWD="$TMP_DIR/subfolder-cwd" \
+CAPTURE_ARGS="$TMP_DIR/subfolder-args" \
+OBSIDIAN_CLI="$FAKE_CLI" \
+OBSIDIAN_VAULT="$VAULT/Folder" \
+bash "$WRAPPER" read path="Note.md"
+
+assert_file_equals "$VAULT" "$TMP_DIR/subfolder-cwd"
+assert_file_equals $'vault=Portable Vault\nread\npath=Folder/Note.md' "$TMP_DIR/subfolder-args"
+printf 'PASS: subfolder vault prefixes relative note paths\n'
+
+CAPTURE_CWD="$TMP_DIR/vaultarg-cwd" \
+CAPTURE_ARGS="$TMP_DIR/vaultarg-args" \
+OBSIDIAN_CLI="$FAKE_CLI" \
+OBSIDIAN_VAULT="$VAULT" \
+OBSIDIAN_VAULT_NAME="ignored-name" \
+bash "$WRAPPER" vault=custom read path="Note.md"
+
+assert_file_equals $'vault=custom\nread\npath=Note.md' "$TMP_DIR/vaultarg-args"
+printf 'PASS: explicit vault argument is not duplicated\n'
+
 FAKE_CONVERTER="$TMP_DIR/fake-path-converter"
 cat > "$FAKE_CONVERTER" <<'CONVERTER'
 #!/usr/bin/env bash
